@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: parent(~{::#content}, ~{::title}, ~{::#script})}">
+<head>
+    <title>Contact</title>
+</head>
+<body>
+<div id="content">
+    <h1 class="text-3xl font-bold mb-4">Welcome to Contact Us Page</h1>
+    <p class="text-gray-700 dark:text-gray-300">Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+</div>
+
+<div id="script">
+    <script>
+        console.log("Contact page script loaded");
+    </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html
+        lang="en"
+        th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}"
+>
+<head>
+    <title data-th-text="${loggedInUser.name}+' | SCM'">Profile page</title>
+</head>
+<body>
+
+<div id="content">
+    <div class="flex justify-center flex-col items-center">
+        <h1 class="text-5xl font-semibold">Welcome to Profile page</h1>
+        <p class="mt-2 text-gray-600 dark:text-gray-400">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequatur,
+            ratione!
+        </p>
+    </div>
+</div>
+
+<script>
+    console.log("this is a profile page");
+</script>
+</body>
+</html>

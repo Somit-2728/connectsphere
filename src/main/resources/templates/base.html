@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html
+        class="light"
+        lang="en"
+        th:fragment="parent(content, title, script)"
+        xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Replaces with child title fragment -->
+    <th:block th:replace="${title}">
+        <title>SCM Page</title>
+    </th:block>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          darkMode: 'selector',
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
+    <link rel="stylesheet" data-th-href="@{'/css/style.css'}">
+</head>
+
+<body class="dark:bg-gray-900 bg-gray-100 dark:text-white min-h-screen flex flex-col">
+
+<!-- if user is logged in: navbar -->
+<div th:if="${loggedInUser}">
+    <div data-th-replace="~{user/user_navbar::user-navbar}"></div>
+</div>
+
+<!-- user is logged in: sidebar -->
+<div th:if="${loggedInUser}">
+    <div data-th-replace="~{user/sidebar::sidebar}"></div>
+</div>
+
+<!-- if user is not logged in: navbar -->
+<div th:unless="${loggedInUser}">
+    <div data-th-replace="~{navbar :: navbar}"></div>
+</div>
+
+<!-- Main Content Container -->
+<div class=" flex-grow w-full">
+    <section data-th-replace="${content}"></section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script data-th-src="@{'/js/script.js'}"></script>
+<th:block th:insert="${script}"></th:block>
+</body>
+</html>
